@@ -13,7 +13,7 @@ variable "eks_version" {
 
 # Each colour has its own version, so control plane upgrade does not touch the nodes
 variable "enable_blue" {
-  default = true
+  default = false
 }
 
 variable "blue_version" {
