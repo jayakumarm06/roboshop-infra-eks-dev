@@ -207,3 +207,15 @@ spec:
     name: frontend # route traffic to the awesome-service
     port: 80
   targetGroupName: roboshop-dev-frontend
+
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: frontend
+  namespace: roboshop
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      component: frontend

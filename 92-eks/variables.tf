@@ -8,7 +8,7 @@ variable "environment" {
 
 # Control plane version
 variable "eks_version" {
-  default = "1.36"
+  default = "1.37"
 }
 
 # Each colour has its own version, so control plane upgrade does not touch the nodes
@@ -21,11 +21,11 @@ variable "blue_version" {
 }
 
 variable "enable_green" {
-  default = false
+  default = true
 }
 
 variable "green_version" {
-  default = "1.36"
+  default = "1.37"
 }
 
 variable "node_instance_types" {
