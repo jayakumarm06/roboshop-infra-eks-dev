@@ -25,7 +25,7 @@ variable "enable_green" {
 }
 
 variable "green_version" {
-  default = "1.37"
+  default = "1.36"
 }
 
 variable "node_instance_types" {
