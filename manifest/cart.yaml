@@ -90,3 +90,15 @@ spec:
     - protocol: TCP
       port: 8080 #service port
       targetPort: 8080 #container port
+
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: cart
+  namespace: roboshop
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      component: cart

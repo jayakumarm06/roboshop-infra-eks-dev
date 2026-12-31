@@ -106,3 +106,15 @@ spec:
     - protocol: TCP
       port: 8080 #service port
       targetPort: 8080 #container port
+
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: shipping
+  namespace: roboshop
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      component: shipping
