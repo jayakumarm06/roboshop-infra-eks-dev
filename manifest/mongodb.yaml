@@ -48,3 +48,27 @@ spec:
     - protocol: TCP
       port: 27017 #service port
       targetPort: 27017 #container port
+
+---
+apiVersion: elbv2.k8s.aws/v1beta1
+kind: TargetGroupBinding
+metadata:
+  name: mongodb
+  namespace: roboshop
+spec:
+  serviceRef:
+    name: mongodb # route traffic to the awesome-service
+    port: 27017
+  targetGroupName: roboshop-dev-frontend
+
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: mongodb
+  namespace: roboshop
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      component: mongodb
