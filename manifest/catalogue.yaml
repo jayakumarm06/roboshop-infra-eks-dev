@@ -90,18 +90,6 @@ spec:
       targetPort: 8080 #container port
 
 ---
-apiVersion: elbv2.k8s.aws/v1beta1
-kind: TargetGroupBinding
-metadata:
-  name: catalogue
-  namespace: roboshop
-spec:
-  serviceRef:
-    name: catalogue # route traffic to the awesome-service
-    port: 8080
-  targetGroupName: roboshop-dev-frontend
-
----
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
