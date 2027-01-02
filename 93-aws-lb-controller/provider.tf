@@ -11,7 +11,7 @@ terraform {
   }
 
   backend "s3" {
-    bucket       = "remote-tf-file-dev"
+    bucket       = "remote-tf-files-dev"
     key          = "eks-aws-lb-controller.tfstate"
     region       = "us-east-1"
     encrypt      = true
